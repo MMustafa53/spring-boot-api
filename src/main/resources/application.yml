@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+
+
+case-study:
+  app:
+    jwtSecret: YourSuperSecretKeyForJWTThatIsLongAndSecure12345ourSuperSecretKeyForJWTThatIsLongAndSecure12345ourSuperSecretKeyForJWTThatIsLongAndSecure12345
+    jwtExpirationMs: 86400000 # This is 24 hours in milliseconds
+
+spring:
+  application:
+    name: case-study-app # Uygulama ad? Elastic APM'de g�r�necek
+  # Redis Konfig�rasyonu
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 123456
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/teknopar
+    username: postgres
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+
+    # YEN? EKLENEN: JPA Konfig�rasyonu
+  jpa:
+    hibernate:
+      ddl-auto: update # Bu sat?r �ok �nemli!
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  web:
+    resources:
+      add-mappings: false
+
+# Sentry Konfig�rasyonu
+sentry:
+  dsn: <SENIN-SENTRY-DSN-ADRESIN> # Sentry projesinden alaca??n DSN adresi
+  # �rnek: https://examplePublicKey@o0.ingest.sentry.io/0
+  traces-sample-rate: 1.0 # Performans takibi i�in t�m i?lemleri Sentry'e g�nder
+
+# Elastic APM Konfigürasyonu
+elastic:
+  apm:
+    service-name: ${spring.application.name}
+    application-packages: com.teknopar.teknoparcase # Kendi paket ad?n? yaz
+    server-urls: http://apm-server:8200 # Docker Compose'daki APM server adresi
+    environment: development
+    log-level: DEBUG
+springdoc:
+  swagger-ui:
+    path: /docs
